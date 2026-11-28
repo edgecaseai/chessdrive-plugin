@@ -2,6 +2,8 @@
 
 Each release of the `chessdrive` Plugin bumps `version` in `.claude-plugin/plugin.json` and adds a line here, newest first. People who added the marketplace get it from Check for updates, or `claude plugin marketplace update` and `claude plugin update` in Claude Code. A zip doesn't update, and uploading over it changes nothing: people remove the Plugin, download it again and upload it.
 
+- **0.31.4** (2026-11-28): The README opens with what ChessDrive is, "a chess plugin and MCP server for Claude and ChatGPT", and the Connector's address, `https://api.chessdrive.io/mcp`. Nothing else changes.
+- **0.31.3** (2026-11-27): The README says how long setup takes: "Ready within a minute for your Claude or ChatGPT agent · No card". Nothing else changes.
 - **0.31.2** (2026-11-23): `chessdrive-position-filter` and this README no longer say every game in Search was played over the board: the Games database doesn't say where a game was played, and some come from online events. Nothing else changes.
 - **0.31.1** (2026-11-22): The Plugin's description and README open with "Your agent's chess toolkit". Nothing else changes.
 - **0.31.0** (2026-11-19): In Claude's chat app and ChatGPT the Skills make every call with the ChessDrive Connector, so Game review, Position, Study, and Prep from an attached PGN file ask for no setting, install or second sign-in: adding ChessDrive and connecting it is all. A Game review there still builds its Study with `study.py`, from the Connector's answers. The CLI stays the way in for coding agents, and in Claude's chat app for `chessdrive-patterns`, `chessdrive-game-search` and `chessdrive-vectors`, which embed. `set-up.md` gives ChatGPT's steps as the Add to your AI page does, and the Plugin has its icon in Claude's directory.

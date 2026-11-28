@@ -1,6 +1,10 @@
-# ChessDrive
+# ChessDrive: a chess plugin and MCP server for Claude and ChatGPT
+
+ChessDrive is a chess plugin and MCP server for Claude and ChatGPT. Its MCP server, the ChessDrive Connector, is at `https://api.chessdrive.io/mcp`: add it to any chat app or agent that takes a remote MCP server, or install the Plugin below for its Skills too.
 
 Your agent's chess toolkit. Its Skills call ChessDrive through the ChessDrive Connector in a chat app, Claude's or ChatGPT, with nothing to set up beyond its sign-in, and through ChessDrive's CLI in a coding agent. Ask about a position, a game or a player in plain words; the Skills use ChessDrive's engine, chess models and game corpus to answer, and show you a board.
+
+Ready within a minute for your Claude or ChatGPT agent · No card: a free ChessDrive account, then the steps below. A coding agent takes a few minutes.
 
 ## Install
 
