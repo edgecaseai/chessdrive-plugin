@@ -6,6 +6,7 @@ and with no ChessDrive call. The Python standard library only, on Python 3.11 or
     python3 fetch_games.py lichess cemoss17 --out games.pgn
     python3 fetch_games.py chesscom cemoss17 --out games.pgn --max 30
     python3 fetch_games.py lichess cemoss17 --speed rapid --since 2026-09-01 --out games.pgn
+    python3 fetch_games.py lichess cemoss17 --max 20 --clocks --out games.pgn
     python3 fetch_games.py --url https://lichess.org/abcdefgh --out game.pgn
     python3 fetch_games.py --url https://www.chess.com/game/live/123456789 --username cemoss17 --out game.pgn
 
@@ -125,8 +126,10 @@ def games_in(text):
     return text.count(b'[Event "')
 
 
-def lichess(name, most, out, scope):
+def lichess(name, most, out, scope, clocks=False):
     url = LICHESS_GAMES.format(name=name) + (f"&max={most}" if most else "") + scope.lichess_query()
+    if clocks:
+        url = url.replace("clocks=false", "clocks=true")
     answer = opened(url, "application/x-chess-pgn")
     while answer and (chunk := answer.read(CHUNK)):
         out.write(chunk)
@@ -288,6 +291,7 @@ def main():
     parser.add_argument("--since", type=day, help="only games played on this day or later, as YYYY-MM-DD")
     parser.add_argument("--until", type=day, help="only games played on this day or earlier, as YYYY-MM-DD")
     parser.add_argument("--how-long", action="store_true", help="say how many games and how long it takes, and download nothing")
+    parser.add_argument("--clocks", action="store_true", help="keep each move's clock, as Lichess leaves it out unless asked; chess.com's games always have it")
     args = parser.parse_args()
     if args.url:
         if not args.out:
@@ -312,7 +316,10 @@ def main():
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as out:
-        (lichess if args.site == "lichess" else chesscom)(args.player, args.max, out, scope)
+        if args.site == "lichess":
+            lichess(args.player, args.max, out, scope, args.clocks)
+        else:
+            chesscom(args.player, args.max, out, scope)
     games = games_in(path.read_bytes())
     if not games:
         path.unlink()

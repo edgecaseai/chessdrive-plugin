@@ -43,12 +43,14 @@ Without npm, `curl -fsSL https://chessdrive.io/install.sh | sh`.
 - `chessdrive-patterns`: find the mistakes you keep making across your last 30 games. It runs in an agent that runs code, with the `chessdrive` CLI, or in Claude's chat app on a paid plan, once you've added `api.chessdrive.io` under Settings, Capabilities, Domain allowlist.
 - `chessdrive-game-search`: find examples of an idea across your own PGN files, in plain English, checked with the engine and returned as a PGN. It runs where `chessdrive-patterns` does.
 - `chessdrive-position-filter`: find positions by what stands on the board, such as rook endings with White to move, across over two million master games, each linked to a board.
+- `chessdrive-diagnosis`: for a coach, prepare the next lesson from a student's games: how the games they didn't win were decided, the three moments to go through, and homework for a Lichess study. It runs in an agent that runs code, with the `chessdrive` CLI.
+- `chessdrive-monitor`: for a coach, check every student once a week: who played, how it went, whether what they're working on shows up less, and the moment to open each next lesson with. It runs in an agent that runs code, or from a weekly schedule.
 - `chessdrive-study`: have your agent build you a Study, an interactive page of your own on the Board: a game to step through, a drill of your mistakes, an opening line to practise or a worksheet to print. It's an artifact in Claude and a local file in a coding agent.
 
 ## What it runs and sends
 
 - **ChessDrive calls:** the Skills send positions, games and questions to `api.chessdrive.io`, through the Connector in a chat app or the CLI in a coding agent, signed in as your ChessDrive Account. Nothing else leaves your machine for ChessDrive: your PGN files and the files the Skills write stay where the code runs.
-- **Scripts:** the Skills that run code use the Python scripts in their `scripts` folders, which you can read here. They read and write files in your working folder. `fetch_games.py` downloads a player's public games from lichess.org and chess.com when you give a username or a game link, and the others make no network calls of their own.
+- **Scripts:** the Skills that run code use the Python scripts in their `scripts` folders, which you can read here. They read and write files in your working folder. `fetch_games.py` downloads a player's public games from lichess.org and chess.com when you give a username or a game link, and the others make no network calls of their own; `monitor.py` runs `fetch_games.py` for each student on your roster.
 - **Study pages:** a Study loads the ChessDrive Board from cdn.jsdelivr.net, its fonts from fonts.googleapis.com and, when you turn its engine on, Stockfish from unpkg.com.
 - **Claude Code:** the Plugin's Connector reads the key `chessdrive login` saved on your machine and sends it only to `api.chessdrive.io`, so you sign in once.
 

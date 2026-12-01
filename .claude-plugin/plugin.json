@@ -1,7 +1,7 @@
 {
   "name": "chessdrive",
   "displayName": "ChessDrive",
-  "version": "0.31.4",
+  "version": "0.32.0",
   "description": "Your agent's chess toolkit: Skills that call ChessDrive through its Connector in chat apps and its CLI in coding agents, for positions, games and players, with the engine, the chess models and the game corpus.",
   "author": {
     "name": "ChessDrive",

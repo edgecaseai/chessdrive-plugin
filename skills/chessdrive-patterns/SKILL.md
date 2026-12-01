@@ -1,6 +1,6 @@
 ---
 name: chessdrive-patterns
-description: Find the mistakes a chess player keeps making across their last 30 games with ChessDrive. Use when someone asks "what do I keep getting wrong", "find the mistakes I keep making" or "what are my bad habits", or when a coach asks what a student should work on. The engine marks the player's mistakes in every game, Embed groups them with code, the top groups are named in plain words, and each name that fits shows three examples from different games, each explained, on a Study. Runs in an agent that runs code, such as Claude Code, Codex or Cursor, and in Claude's chat app on a paid plan.
+description: Find the mistakes a chess player keeps making across their last 30 games with ChessDrive. Use when someone asks "what do I keep getting wrong", "find the mistakes I keep making" or "what are my bad habits", or when a coach asks what a student keeps getting wrong over many games. The engine marks the player's mistakes in every game, Embed groups them with code, the top groups are named in plain words, and each name that fits shows three examples from different games, each explained, on a Study. Runs in an agent that runs code, such as Claude Code, Codex or Cursor, and in Claude's chat app on a paid plan.
 ---
 
 # Patterns
