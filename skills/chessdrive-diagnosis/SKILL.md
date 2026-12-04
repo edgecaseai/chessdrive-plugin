@@ -1,6 +1,6 @@
 ---
 name: chessdrive-diagnosis
-description: Prepare a coach's next lesson with a student from the student's own recent games, with ChessDrive. Use when a coach says "prepare my lesson with Ali", "what should I work on with this student", "diagnose my student's games", "what's losing them games" or "go through my student's last 20 games before Thursday", or a parent asks the same about their child. The engine checks every game, code counts how the games they didn't win were decided (a blunder, played fast, short of time, from a winning position, in the opening or endgame), and the chess model explains the moments to go through. Gives a lesson brief with one focus to consider, the moments with a question to ask the student first, and a homework PGN for a Lichess study. Runs in an agent that runs code, such as Claude Code, Codex or Cursor.
+description: Prepare a coach's next lesson with a student from the student's own recent games, with ChessDrive. Use when a coach says "prepare my lesson with Ali", "what should I work on with this student", "diagnose my student's games", "what's losing them games" or "go through my student's last 20 games before Thursday", or a parent asks the same about their child. The engine checks every game, code counts how the games they didn't win were decided (a blunder, played fast, short of time, from a winning position, in the opening or endgame), and the chess model explains the moments to go through. Gives a lesson brief with one focus to consider, the moments with a question to ask the student first, and a homework PGN for a Lichess study. Runs in an agent that runs code, such as Claude Code, Codex or Cursor. To go through each game of one tournament, use `chessdrive-tournament-review`; this Skill can follow it on the same engine answers.
 ---
 
 # Diagnosis
@@ -26,6 +26,14 @@ This needs somewhere to run code, with the `chessdrive` CLI at 0.6.0 or later, s
 Ask only for what's missing, once, in one message: the student's username and site, unless they give a PGN file; roughly their rating, or else their newest game's is used; and which games. "Since our last lesson" is `--since` that day. With none given, take their newest 20 at blitz or slower.
 
 ## Step 1: Get the games
+
+After a review of the same games with the `chessdrive-tournament-review` Skill, skip Steps 1 and 2: its engine answers are this Skill's, so copy them and go to Step 3. No game is checked or billed twice.
+
+```bash
+mkdir -p diagnosis && cp tournament/engine.jsonl diagnosis/answers.jsonl && cp tournament/games.pgn diagnosis/fetched.pgn
+```
+
+Otherwise:
 
 ```bash
 python3 <this Skill's folder>/../chessdrive-vectors/scripts/fetch_games.py lichess <username> --max 20 --speed blitz,rapid,classical --clocks --out diagnosis/fetched.pgn
@@ -88,6 +96,7 @@ Start with the bold answer: the `focus` entry with the most games, in the studen
 
 - **"Make it a Study for them":** build a Mistake drill with the `chessdrive-study` Skill from `diagnosis/answers.jsonl` and the moments in `brief.json`, which has every answer it needs, so make no new `engine` call for step 1 of its drill.
 - **"What do they keep getting wrong, over more games?":** the `chessdrive-patterns` Skill, on the same file of games.
+- **"Go through each game of the tournament":** the `chessdrive-tournament-review` Skill, with the event's PGN file and the student's name.
 - **"Check them every week":** the `chessdrive-monitor` Skill, with this student in its roster, and the focus the coach picked.
 - **A question about a position** in a moment: as `calls.md` says. `brief.json` holds each moment's `fen`, `pgn`, `ply`, `best` and `allowed`, so a question about it needs no `engine` call.
 

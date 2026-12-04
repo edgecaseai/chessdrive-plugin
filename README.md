@@ -19,7 +19,7 @@ Ready within a minute for your Claude or ChatGPT agent · No card: a free ChessD
   ```
 
 - **ChatGPT:** once ChessDrive is in ChatGPT's plugin directory, open Plugins, find ChessDrive, add it and sign in. Until then, add `https://api.chessdrive.io/mcp` as a custom MCP server, which brings the Connector's tools without the Skills.
-- **Cursor, Codex and other agents:** paste the setup prompt from [Add ChessDrive to your AI](https://chessdrive.io/cookbook/add-to-your-ai).
+- **Cursor, Codex and other agents:** paste the setup prompt from [Add ChessDrive to your AI](https://chessdrive.io/use-cases/add-to-your-ai).
 
 Signing in connects your ChessDrive Account. Calls are billed to its Balance, as API calls are.
 
@@ -38,6 +38,7 @@ Without npm, `curl -fsSL https://chessdrive.io/install.sh | sh`.
 
 - `chessdrive-position`: look at one position and explain it.
 - `chessdrive-game-review`: review a finished game, or annotate it for a video or article.
+- `chessdrive-tournament-review`: review every game one player played in a tournament at once: each game's turning points and worst moves at their level, a lesson, and a Study of every game to step through. It needs an agent that runs code, such as Claude Code, Codex or Cursor, with the `chessdrive` CLI.
 - `chessdrive-prep`: prepare for a game against one opponent, from a PGN file of their games or their public Lichess and chess.com games: what they play against your colour, their recent form and a plan. In a chat app, attach the PGN file: the chat's sandbox can't download their games.
 - `chessdrive-vectors`: embed positions and texts to a file on your machine, then find the closest ones or group them. It needs an agent that runs code there, such as Claude Code (the terminal or the desktop app's Code tab), Codex or Cursor, with the `chessdrive` CLI; it doesn't work in Claude's chat app.
 - `chessdrive-patterns`: find the mistakes you keep making across your last 30 games. It runs in an agent that runs code, with the `chessdrive` CLI, or in Claude's chat app on a paid plan, once you've added `api.chessdrive.io` under Settings, Capabilities, Domain allowlist.
@@ -65,4 +66,4 @@ claude plugin update chessdrive@chessdrive
 
 ## License
 
-MIT, in [LICENSE](LICENSE). Each release replaces this repository's files, so a pull request here wouldn't last. Write to contact@edgecaselabs.dev instead.
+MIT, in [LICENSE](LICENSE). Each release replaces this repository's files, so a pull request here wouldn't last. Write to hi@chessdrive.io instead.

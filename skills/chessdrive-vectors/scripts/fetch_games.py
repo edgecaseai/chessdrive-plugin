@@ -34,7 +34,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-AGENT = "ChessDrive-skills/0.1 (contact@edgecaselabs.dev)"
+AGENT = "ChessDrive-skills/0.1 (hi@chessdrive.io)"
 LICHESS_PLAYER = "https://lichess.org/api/user/{name}"
 LICHESS_SPEED = "https://lichess.org/api/user/{name}/perf/{speed}"
 LICHESS_GAMES = "https://lichess.org/api/games/user/{name}?clocks=false&evals=false&opening=true"
