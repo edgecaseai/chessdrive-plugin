@@ -58,7 +58,7 @@ The CLI prints the API's code and message, and exits with a code of its own. Do 
 
 - `daily_limit_reached`, where the Skill doesn't say: Free's calls for today are used up. Pass on its message, give what you already have, and stop: the same call works after midnight UTC, or on a paid Plan.
 - `plan_required`: Queen's calls on Free are used up for now, so make that call and the rest with Knight (`ask.py` does), and say so in one line.
-- `429 rate_limited`: wait for `Retry-After`, the `retry after` in seconds, then make the same call again.
+- `429 rate_limited` or `token_rate_limited`: the CLI waits these out itself, for about a minute a call, and carries on. If one still ends a command (exit code 5), or comes back from a Connector tool, wait for `Retry-After`, the `retry after` in seconds, then make the same call again.
 - `upstream_unavailable`, or a reply cut short, one whose `finish_reason` is `max_tokens`, which `ask.py` checks: make the same call once more, then label it as above.
 - **The Balance is empty:** pass on its message and its link to Pricing, give what you already have, and stop.
 

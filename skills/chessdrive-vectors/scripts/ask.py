@@ -100,7 +100,7 @@ class Asker:
                 with self.lock:
                     self.knight_only = True
                 continue
-            if error == "rate_limited" and waits < RATE_LIMIT_TRIES:
+            if error in ("rate_limited", "token_rate_limited") and waits < RATE_LIMIT_TRIES:
                 waits += 1
                 wait = RETRY_AFTER.search(done.stderr) if done.returncode else None
                 time.sleep(int(wait.group(1)) if wait else 5 * waits)
@@ -108,7 +108,7 @@ class Asker:
             if error in ("upstream_unavailable", "cut_short", "overloaded_error", "exit_1") and not second_try:
                 second_try = True
                 continue
-            if error not in ("upstream_unavailable", "cut_short", "overloaded_error", "rate_limited", "exit_1"):
+            if error not in ("upstream_unavailable", "cut_short", "overloaded_error", "rate_limited", "token_rate_limited", "exit_1"):
                 sys.exit(done.stderr.strip() or f"{self.cli} stopped: {error}.")
             return {"id": q["id"], "model": model, "text": None, "error": error, "cost_usd": round(cost, 6)}
 
